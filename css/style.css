@@ -231,6 +231,32 @@ svg {
   visibility: hidden;
 }
 
+.brand {
+  position: fixed;
+  top: max(clamp(22px, 3.4vw, 48px), calc(env(safe-area-inset-top) + 14px));
+  left: var(--pad);
+  z-index: 10;
+  display: block;
+  width: 105px;
+  color: var(--white);
+  mix-blend-mode: difference;
+  transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s .6s;
+}
+
 .role {
   position: fixed;
   right: var(--pad);
@@ -633,6 +659,7 @@ svg {
 
   .js .lt,
   .js .sig__social,
+  .brand,
   .role {
     transition: none;
   }

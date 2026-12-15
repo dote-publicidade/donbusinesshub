@@ -163,11 +163,18 @@
 
   /* 4 · Assinatura -------------------------------------------------------- */
   const sig = $('[data-sig]');
+  const brand = $('[data-brand]');
   const role = $('[data-role]');
   new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) sig.classList.add('is-in');
+    if (brand) brand.classList.toggle('is-hidden', e.isIntersecting);
     if (role) role.classList.toggle('is-hidden', e.isIntersecting);
   }), { threshold: .35 }).observe(sig);
+
+  if (brand) brand.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 
   if (role) role.addEventListener('click', e => {
     e.preventDefault();
